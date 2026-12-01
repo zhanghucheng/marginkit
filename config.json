@@ -1,0 +1,18 @@
+{
+  "brand_name": "MarginKit",
+  "site_url": "https://marginkit.pages.dev",
+  "support_email": "support@marginkit.dev",
+  "product": {
+    "name": "SaaS Billing & AI Token Quota Guard Kit (TypeScript / Next.js)",
+    "price_usd": 29,
+    "original_price_usd": 79,
+    "checkout_url_usd": "#setup-creem-checkout-url-in-config-json",
+    "checkout_url_cny": "#setup-mianbaoduo-url-in-config-json",
+    "tagline": "Stop losing margin to payment fees & runaway LLM API bills. Drop-in Stripe + Creem webhook adapter & per-user USD token circuit breaker."
+  },
+  "affiliates": {
+    "creem": "https://www.creem.io",
+    "cloudflare": "https://pages.cloudflare.com",
+    "hetzner": "https://www.hetzner.com/cloud"
+  }
+}

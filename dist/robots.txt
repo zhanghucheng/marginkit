@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marginkit.pages.dev/sitemap.xml
