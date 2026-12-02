@@ -13,7 +13,7 @@ from datetime import date
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-DIST = ROOT / "dist"
+DIST = ROOT / "docs"
 
 PROVIDERS = {
     "creem": {
@@ -254,13 +254,13 @@ footer {
 def nav_html() -> str:
     return f"""
     <header>
-      <a class="logo" href="/index.html">Margin<span>Kit</span></a>
+      <a class="logo" href="./index.html">Margin<span>Kit</span></a>
       <nav>
-        <a href="/index.html">Calculator Hub</a>
-        <a href="/ai-wrapper-profit-margin-calculator.html">AI Margin</a>
-        <a href="/pricing.html">Starter Kit (${CONFIG['product']['price_usd']})</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/refund.html">Refund Policy</a>
+        <a href="./index.html">Calculator Hub</a>
+        <a href="./ai-wrapper-profit-margin-calculator.html">AI Margin</a>
+        <a href="./pricing.html">Starter Kit (${CONFIG['product']['price_usd']})</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
       </nav>
     </header>
     """
@@ -271,10 +271,10 @@ def footer_html() -> str:
     <footer>
       <div>© {date.today().year} {CONFIG['brand_name']}. Independent SaaS & AI Unit Economics Suite.</div>
       <div style="display:flex;gap:16px;">
-        <a href="/pricing.html">Pricing</a>
-        <a href="/terms.html">Terms of Service</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/refund.html">Refund Policy</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund.html">Refund Policy</a>
       </div>
     </footer>
     """
@@ -294,7 +294,7 @@ def cta_html() -> str:
           <s style="margin-right:6px;">${p['original_price_usd']}</s>
           <strong style="color:var(--text);font-size:1.25rem;">${p['price_usd']}</strong> one-time
         </div>
-        <a class="btn-primary" href="/pricing.html">Get the Code Kit →</a>
+        <a class="btn-primary" href="./pricing.html">Get the Code Kit →</a>
       </div>
     </div>
     """
@@ -331,7 +331,7 @@ def calculator_page(
         f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in faqs
     )
     internal_cards = "\n".join(
-        f'<a class="link-card" href="/{s}.html">{t}</a>'
+        f'<a class="link-card" href="./{s}.html">{t}</a>'
         for s, t in all_links
         if s != slug
     )
