@@ -12,6 +12,20 @@
     "checkout_url_cny": "https://www.creem.io/product/prod_rZcloUeJyNheB0H4rsiUl",
     "tagline": "Stop losing margin to payment fees & runaway LLM API bills. Drop-in Stripe + Creem webhook adapter & per-user USD token circuit breaker."
   },
+  "router_product": {
+    "name": "Multi-LLM Smart Router & Prompt-Cache Cost Cutter Kit",
+    "price_usd": 39,
+    "original_price_usd": 99,
+    "checkout_url_usd": "https://www.creem.io/product/prod_Qta6F1F7QT11BHPllim1N",
+    "tagline": "Cut Claude / OpenAI / Gemini API bills by 55%–75% with sub-ms prompt complexity routing, Anthropic ephemeral cache injection & automatic 429 failover."
+  },
+  "bundle_product": {
+    "name": "Complete AI SaaS Billing & Multi-LLM Router Suite (2-in-1 Bundle)",
+    "price_usd": 49,
+    "original_price_usd": 148,
+    "checkout_url_usd": "https://www.creem.io/product/prod_3Xhv5uTJhAY8aUVfKON3XZ",
+    "tagline": "Everything you need to monetize and protect AI SaaS margins: Creem+Stripe Unified Webhooks + Per-User USD Circuit Breaker + Multi-LLM Failover Router & Cache."
+  },
   "affiliates": {
     "creem": "https://www.creem.io",
     "cloudflare": "https://pages.cloudflare.com",

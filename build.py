@@ -11,6 +11,7 @@ import shutil
 import itertools
 from pathlib import Path
 from datetime import date
+from llm_pages import build_all_llm_pages
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -257,11 +258,12 @@ def nav_html() -> str:
     <header>
       <a class="logo" href="./index.html">Margin<span>Kit</span></a>
       <nav>
-        <a href="./index.html">Calculator Hub</a>
+        <a href="./index.html">Gateway Fees</a>
+        <a href="./llm-api-token-cost-calculator.html">LLM API Costs</a>
         <a href="./ai-wrapper-profit-margin-calculator.html">AI Margin</a>
-        <a href="./pricing.html">Starter Kit (${CONFIG['product']['price_usd']})</a>
+        <a href="./pricing.html">Code Kits ($29–$49)</a>
         <a href="./terms.html">Terms</a>
-        <a href="./refund.html">Refund Policy</a>
+        <a href="./refund.html">Refund</a>
       </nav>
     </header>
     """
@@ -649,21 +651,67 @@ def main() -> None:
         )
         (DIST / f"{sc['slug']}.html").write_text(html, encoding="utf-8")
 
-    # 4. Merchant Compliance & Product Checkout Pages (Creem KYC Ready!)
+    # 3b. Build 36 LLM API Cost & Self-Hosted GPU Break-Even SEO Pages
+    llm_slugs = build_all_llm_pages(
+        dist_dir=DIST,
+        config=CONFIG,
+        shared_css=SHARED_CSS,
+        nav_fn=nav_html,
+        footer_fn=footer_html,
+    )
+
+    # 4. Merchant Compliance & 3-Tier Product Checkout Page (Creem KYC Ready!)
     p = CONFIG["product"]
+    rp = CONFIG["router_product"]
+    bp = CONFIG["bundle_product"]
     pricing_body = f"""
-      <p style="margin-top:8px;">Ship multi-provider SaaS billing and protect your AI API margins in 15 minutes instead of 2 weeks.</p>
-      <h2>{p['name']} — ${p['price_usd']} USD (One-Time License)</h2>
-      <ul>
-        <li><strong>Unified Webhook Adapter (TypeScript / Next.js App Router)</strong>: Verified HMAC signature & idempotent event handlers for both <strong>Creem.io</strong> and <strong>Stripe</strong>.</li>
-        <li><strong>AI Token USD Circuit Breaker Middleware</strong>: Real-time model cost calculator & per-user daily/monthly USD cap guard so a single $29 user never burns $200 in LLM tokens.</li>
-        <li><strong>SaaS Unit Economics & Pricing CLI</strong>: Scriptable break-even & tier stress-tester.</li>
-        <li><strong>Commercial License</strong>: Use across unlimited personal & commercial SaaS projects. Instant ZIP download upon checkout.</li>
-      </ul>
-      <div style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;">
-        <a class="btn-primary" href="{p['checkout_url_usd']}">Buy Instant Download — ${p['price_usd']} USD</a>
+      <p style="margin-top:8px;">Production-tested, zero-bloat TypeScript modules for Next.js, Cloudflare Workers, Node.js, and Bun. One-time payment, commercial license, instant encrypted ZIP download after checkout.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:24px 0;">
+        <div style="background:var(--card-alt);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;font-weight:600;">Kit #1 — Billing & Margin</div>
+            <h2 style="margin:8px 0;font-size:1.15rem;color:var(--text);">{p['name']}</h2>
+            <div style="font-size:1.75rem;font-weight:800;margin:10px 0;">${p['price_usd']} <span style="font-size:0.85rem;color:var(--muted);font-weight:400;"><s>${p['original_price_usd']}</s> USD</span></div>
+            <ul style="font-size:0.9rem;">
+              <li>Creem + Stripe timing-safe HMAC webhook adapter</li>
+              <li>Idempotent license & subscription sync</li>
+              <li>Per-user monthly USD token circuit breaker</li>
+            </ul>
+          </div>
+          <a class="btn-primary" style="margin-top:16px;text-align:center;background:var(--brand);color:#041e2b;" href="{p['checkout_url_usd']}" rel="noopener">Buy Kit #1 — ${p['price_usd']}</a>
+        </div>
+
+        <div style="background:linear-gradient(155deg,#13273f 0%,#102c2a 100%);border:2px solid var(--accent);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="badge" style="margin-bottom:6px;">★ BEST VALUE — SAVE $19</span>
+            <h2 style="margin:4px 0 8px;font-size:1.18rem;color:var(--text);">{bp['name']}</h2>
+            <div style="font-size:1.85rem;font-weight:800;margin:10px 0;color:var(--accent);">${bp['price_usd']} <span style="font-size:0.85rem;color:var(--muted);font-weight:400;"><s>${bp['original_price_usd']}</s> USD</span></div>
+            <ul style="font-size:0.9rem;">
+              <li><strong>Includes BOTH Kit #1 ($29) + Kit #2 ($39)</strong></li>
+              <li>Unified Creem + Stripe Billing Webhooks</li>
+              <li>Per-User USD Token Quota Circuit Breaker</li>
+              <li>Multi-LLM Complexity Router & 429 Failover</li>
+              <li>Anthropic/OpenAI Prompt-Cache Optimizer</li>
+            </ul>
+          </div>
+          <a class="btn-primary" style="margin-top:16px;text-align:center;" href="{bp['checkout_url_usd']}" rel="noopener">Buy Complete 2-in-1 Suite — ${bp['price_usd']} →</a>
+        </div>
+
+        <div style="background:var(--card-alt);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;font-weight:600;">Kit #2 — Inference Cost Cutter</div>
+            <h2 style="margin:8px 0;font-size:1.15rem;color:var(--text);">{rp['name']}</h2>
+            <div style="font-size:1.75rem;font-weight:800;margin:10px 0;">${rp['price_usd']} <span style="font-size:0.85rem;color:var(--muted);font-weight:400;"><s>${rp['original_price_usd']}</s> USD</span></div>
+            <ul style="font-size:0.9rem;">
+              <li>Sub-ms fast vs frontier prompt complexity router</li>
+              <li>Automatic 429/5xx multi-provider failover</li>
+              <li>Anthropic ephemeral prompt-cache block builder</li>
+            </ul>
+          </div>
+          <a class="btn-primary" style="margin-top:16px;text-align:center;background:var(--brand);color:#041e2b;" href="{rp['checkout_url_usd']}" rel="noopener">Buy Kit #2 — ${rp['price_usd']}</a>
+        </div>
       </div>
-      <p style="margin-top:14px;font-size:0.85rem;">Questions? Contact <a href="mailto:{CONFIG['support_email']}">{CONFIG['support_email']}</a>.</p>
+      <p style="margin-top:14px;font-size:0.85rem;">All kits include a 14-day satisfaction guarantee and unlimited commercial project rights. Support: <a href="mailto:{CONFIG['support_email']}">{CONFIG['support_email']}</a>.</p>
     """
     (DIST / "pricing.html").write_text(
         static_doc_page("pricing", "Starter Kit Pricing & Features", pricing_body),
@@ -801,9 +849,11 @@ def main() -> None:
         (DIST / f"{ik}.txt").write_text(ik, encoding="utf-8")
 
     # 6. Sitemap & Robots.txt
-    all_files = ["index.html", "pricing.html", "terms.html", "privacy.html", "refund.html"] + [
-        f"{s}.html" for s, _ in generated_slugs
-    ]
+    all_files = (
+        ["index.html", "pricing.html", "terms.html", "privacy.html", "refund.html"]
+        + [f"{s}.html" for s, _ in generated_slugs]
+        + [f"{s}.html" for s, _ in llm_slugs]
+    )
     urls_xml = "\n".join(
         f"  <url><loc>{CONFIG['site_url']}/{'' if f == 'index.html' else f}</loc><lastmod>{date.today().isoformat()}</lastmod></url>"
         for f in all_files

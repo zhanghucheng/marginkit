@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Opus 4 vs Gemini 2.5 Pro API Pricing & Token Cost Calculator (2026)</title>
+  <meta name="description" content="Compare Claude Opus 4 ($15.0/$75.0 per 1M) vs Gemini 2.5 Pro ($1.25/$10.0 per 1M) monthly spend with prompt caching and smart-router hybrid offloading." />
+  <link rel="canonical" href="https://marginkit.meloza.app/claude-opus-4-vs-gemini-2-5-pro-api-cost-calculator.html" />
+  <style>
+:root {
+  --bg: #0b0f17;
+  --card: #131a27;
+  --card-alt: #182234;
+  --border: #25324a;
+  --text: #eef2f9;
+  --muted: #95a3b9;
+  --brand: #38bdf8;
+  --accent: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--text); letter-spacing: -0.02em; }
+.logo span { color: var(--brand); }
+nav { display: flex; gap: 18px; font-size: 0.92rem; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--text); text-decoration: none; }
+.hero { margin-bottom: 28px; }
+.badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 600;
+  color: var(--accent); background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3); padding: 4px 10px; border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 10px; }
+.subtitle { color: var(--muted); font-size: 1.03rem; max-width: 780px; }
+.grid-calc {
+  display: grid; grid-template-columns: 340px 1fr; gap: 20px; margin: 24px 0 32px;
+}
+@media (max-width: 820px) { .grid-calc { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.field { margin-bottom: 16px; }
+.field label {
+  display: flex; justify-content: space-between; font-size: 0.88rem;
+  color: var(--muted); margin-bottom: 6px; font-weight: 500;
+}
+.field label strong { color: var(--text); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--brand); cursor: pointer; }
+select, input[type="number"] {
+  width: 100%; padding: 9px 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem;
+}
+.kpi-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+}
+@media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi {
+  background: var(--card-alt); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+}
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi .k-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi .k-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.best-row { background: rgba(52, 211, 153, 0.08); }
+.pill-best {
+  font-size: 0.72rem; background: var(--accent); color: #06281e;
+  padding: 2px 7px; border-radius: 99px; font-weight: 700; margin-left: 6px;
+}
+.cta-box {
+  background: linear-gradient(135deg, #13233a 0%, #102a2a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 14px; padding: 24px; margin: 32px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.cta-box h2 { font-size: 1.25rem; margin-bottom: 6px; }
+.cta-box p { color: var(--muted); font-size: 0.94rem; max-width: 620px; }
+.btn-primary {
+  display: inline-block; background: var(--accent); color: #052219;
+  font-weight: 700; padding: 12px 20px; border-radius: 10px; font-size: 0.95rem;
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.section { margin-top: 36px; }
+.section h2 { font-size: 1.3rem; margin-bottom: 14px; }
+.faq-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px; margin-bottom: 12px;
+}
+.faq-item h3 { font-size: 1rem; margin-bottom: 6px; color: var(--text); }
+.faq-item p { color: var(--muted); font-size: 0.92rem; }
+.links-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+}
+.link-card {
+  display: block; background: var(--card); border: 1px solid var(--border);
+  padding: 12px 14px; border-radius: 10px; color: var(--text); font-size: 0.88rem;
+}
+.link-card:hover { border-color: var(--brand); text-decoration: none; }
+footer {
+  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  color: var(--muted); font-size: 0.85rem;
+}
+.prose h2 { margin: 24px 0 10px; font-size: 1.25rem; }
+.prose p, .prose li { color: var(--muted); margin-bottom: 10px; }
+.prose ul { padding-left: 20px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Claude Opus 4 cheaper than Gemini 2.5 Pro per 1M tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Opus 4 (Anthropic) charges $15.00/1M input ($1.50 cached) and $75.00/1M output (Deepest complex architecture & autonomous research). Gemini 2.5 Pro (Google) charges $1.25/1M input ($0.31 cached) and $10.00/1M output (Massive multimodal repo/video context at aggressive input pricing)."}}, {"@type": "Question", "name": "Can I combine Claude Opus 4 and Gemini 2.5 Pro in the same SaaS backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 using a complexity router with automatic HTTP 429/5xx failover lets you serve routine requests on the cheaper model while reserving the higher-cost model for complex code or reasoning turns."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    
+    <header>
+      <a class="logo" href="./index.html">Margin<span>Kit</span></a>
+      <nav>
+        <a href="./index.html">Gateway Fees</a>
+        <a href="./llm-api-token-cost-calculator.html">LLM API Costs</a>
+        <a href="./ai-wrapper-profit-margin-calculator.html">AI Margin</a>
+        <a href="./pricing.html">Code Kits ($29–$49)</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund</a>
+      </nav>
+    </header>
+    
+    <section class="hero">
+      <span class="badge">2026 Frontier & Fast LLM API Pricing + GPU Break-Even</span>
+      <h1>Claude Opus 4 vs Gemini 2.5 Pro: Exact API Token Cost Calculator</h1>
+      <p class="subtitle">Compare Claude Opus 4 ($15.0/$75.0 per 1M) vs Gemini 2.5 Pro ($1.25/$10.0 per 1M) monthly spend with prompt caching and smart-router hybrid offloading.</p>
+    </section>
+
+    <div class="grid-calc">
+      <div class="panel">
+        <div class="field">
+          <label>Monthly API Requests <strong id="lbl-reqs">200,000</strong></label>
+          <input type="range" id="inp-reqs" min="5000" max="2000000" step="5000" value="200000" />
+        </div>
+        <div class="field">
+          <label>Avg Input Tokens / Req <strong id="lbl-in">3,000</strong></label>
+          <input type="range" id="inp-in" min="200" max="32000" step="200" value="3000" />
+        </div>
+        <div class="field">
+          <label>Avg Output Tokens / Req <strong id="lbl-out">650</strong></label>
+          <input type="range" id="inp-out" min="50" max="4000" step="50" value="650" />
+        </div>
+        <div class="field">
+          <label>Prompt Cache Hit Share <strong id="lbl-cache">50%</strong></label>
+          <input type="range" id="inp-cache" min="0" max="95" step="5" value="50" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Smart Router Fast-Tier Share <strong id="lbl-router">60%</strong></label>
+          <input type="range" id="inp-router" min="0" max="90" step="5" value="60" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="k-label">Monthly Token Volume</div>
+            <div class="k-val" id="kpi-tok">0M</div>
+            <div class="k-sub" id="kpi-tok-sub">input + output</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Smart Router Hybrid Bill</div>
+            <div class="k-val" style="color:var(--accent);" id="kpi-hybrid">$0</div>
+            <div class="k-sub" id="kpi-saved-router">vs pure Sonnet 4</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">1x H100 GPU Break-Even</div>
+            <div class="k-val" style="color:var(--brand);" id="kpi-gpu">API Wins</div>
+            <div class="k-sub">vs $1,450/mo dedicated H100</div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Context</th>
+                <th class="num">No-Cache / Mo</th>
+                <th class="num">With Cache / Mo</th>
+                <th class="num">Cost / 1K Reqs</th>
+              </tr>
+            </thead>
+            <tbody id="llm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="cta-box" id="router-kit">
+      <div>
+        <span class="badge">Drop-In TypeScript SDK — Cut LLM Bills 55%–75%</span>
+        <h2>Multi-LLM Smart Router & Prompt-Cache Cost Cutter Kit</h2>
+        <p>Cut Claude / OpenAI / Gemini API bills by 55%–75% with sub-ms prompt complexity routing, Anthropic ephemeral cache injection & automatic 429 failover.</p>
+        <p style="margin-top:8px;font-size:0.86rem;color:var(--accent);">
+          ★ Or grab the <strong>2-in-1 Complete Suite</strong> (Creem+Stripe Billing Guard + Multi-LLM Router) for <strong>$49</strong> (save $19).
+        </p>
+      </div>
+      <div style="text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+        <a class="btn-primary" href="https://www.creem.io/product/prod_3Xhv5uTJhAY8aUVfKON3XZ" rel="noopener">Get 2-in-1 Complete Suite — $49 →</a>
+        <a href="https://www.creem.io/product/prod_Qta6F1F7QT11BHPllim1N" rel="noopener" style="font-size:0.86rem;color:var(--brand);">Or Router Kit Only — $39 →</a>
+      </div>
+    </div>
+    
+
+    <section class="section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>Is Claude Opus 4 cheaper than Gemini 2.5 Pro per 1M tokens?</h3><p>Claude Opus 4 (Anthropic) charges $15.00/1M input ($1.50 cached) and $75.00/1M output (Deepest complex architecture & autonomous research). Gemini 2.5 Pro (Google) charges $1.25/1M input ($0.31 cached) and $10.00/1M output (Massive multimodal repo/video context at aggressive input pricing).</p></div>
+<div class="faq-item"><h3>Can I combine Claude Opus 4 and Gemini 2.5 Pro in the same SaaS backend?</h3><p>Yes — using a complexity router with automatic HTTP 429/5xx failover lets you serve routine requests on the cheaper model while reserving the higher-cost model for complex code or reasoning turns.</p></div>
+    </section>
+
+    <section class="section">
+      <h2>More LLM API Cost & Break-Even Calculators</h2>
+      <div class="links-grid">
+        <a class="link-card" href="./llm-api-token-cost-calculator.html">LLM API Token Cost & Multi-Model Router Calculator</a>
+<a class="link-card" href="./self-hosted-h100-vs-llm-api-breakeven-calculator.html">Dedicated Cloud GPU (H100 / L40S) vs Serverless LLM API Break-Even Calculator</a>
+<a class="link-card" href="./rag-prompt-caching-savings-calculator.html">RAG & Long-Context Prompt Caching ROI Calculator</a>
+<a class="link-card" href="./ai-coding-agent-token-cost-calculator.html">Autonomous Coding Agent Monthly Token Spend Calculator</a>
+<a class="link-card" href="./customer-support-ai-bot-cost-calculator.html">AI Support Agent Cost per Resolved Ticket Calculator</a>
+<a class="link-card" href="./multi-llm-router-cost-savings-calculator.html">Hybrid Fast + Frontier LLM Routing Savings Simulator</a>
+<a class="link-card" href="./batch-api-50-percent-discount-calculator.html">Async Batch Processing LLM Cost & Throughput Calculator</a>
+<a class="link-card" href="./vram-gpu-sizing-7b-70b-405b-calculator.html">Open-Weight LLM GPU Hosting vs Managed API Cost Calculator</a>
+<a class="link-card" href="./claude-sonnet-4-vs-claude-opus-4-api-cost-calculator.html">Claude Sonnet 4 vs Claude Opus 4 API Cost</a>
+<a class="link-card" href="./claude-sonnet-4-vs-gpt-4-1-api-cost-calculator.html">Claude Sonnet 4 vs GPT-4.1 API Cost</a>
+<a class="link-card" href="./claude-sonnet-4-vs-gpt-4-1-mini-api-cost-calculator.html">Claude Sonnet 4 vs GPT-4.1 mini API Cost</a>
+<a class="link-card" href="./claude-sonnet-4-vs-openai-o3-api-cost-calculator.html">Claude Sonnet 4 vs OpenAI o3 API Cost</a>
+<a class="link-card" href="./claude-sonnet-4-vs-gemini-2-5-pro-api-cost-calculator.html">Claude Sonnet 4 vs Gemini 2.5 Pro API Cost</a>
+<a class="link-card" href="./claude-sonnet-4-vs-gemini-2-5-flash-api-cost-calculator.html">Claude Sonnet 4 vs Gemini 2.5 Flash API Cost</a>
+<a class="link-card" href="./claude-sonnet-4-vs-deepseek-v3-api-cost-calculator.html">Claude Sonnet 4 vs DeepSeek V3 API Cost</a>
+<a class="link-card" href="./claude-opus-4-vs-gpt-4-1-api-cost-calculator.html">Claude Opus 4 vs GPT-4.1 API Cost</a>
+<a class="link-card" href="./claude-opus-4-vs-gpt-4-1-mini-api-cost-calculator.html">Claude Opus 4 vs GPT-4.1 mini API Cost</a>
+<a class="link-card" href="./claude-opus-4-vs-openai-o3-api-cost-calculator.html">Claude Opus 4 vs OpenAI o3 API Cost</a>
+<a class="link-card" href="./claude-opus-4-vs-gemini-2-5-flash-api-cost-calculator.html">Claude Opus 4 vs Gemini 2.5 Flash API Cost</a>
+<a class="link-card" href="./claude-opus-4-vs-deepseek-v3-api-cost-calculator.html">Claude Opus 4 vs DeepSeek V3 API Cost</a>
+<a class="link-card" href="./gpt-4-1-vs-gpt-4-1-mini-api-cost-calculator.html">GPT-4.1 vs GPT-4.1 mini API Cost</a>
+<a class="link-card" href="./gpt-4-1-vs-openai-o3-api-cost-calculator.html">GPT-4.1 vs OpenAI o3 API Cost</a>
+<a class="link-card" href="./gpt-4-1-vs-gemini-2-5-pro-api-cost-calculator.html">GPT-4.1 vs Gemini 2.5 Pro API Cost</a>
+<a class="link-card" href="./gpt-4-1-vs-gemini-2-5-flash-api-cost-calculator.html">GPT-4.1 vs Gemini 2.5 Flash API Cost</a>
+<a class="link-card" href="./gpt-4-1-vs-deepseek-v3-api-cost-calculator.html">GPT-4.1 vs DeepSeek V3 API Cost</a>
+<a class="link-card" href="./gpt-4-1-mini-vs-openai-o3-api-cost-calculator.html">GPT-4.1 mini vs OpenAI o3 API Cost</a>
+<a class="link-card" href="./gpt-4-1-mini-vs-gemini-2-5-pro-api-cost-calculator.html">GPT-4.1 mini vs Gemini 2.5 Pro API Cost</a>
+<a class="link-card" href="./gpt-4-1-mini-vs-gemini-2-5-flash-api-cost-calculator.html">GPT-4.1 mini vs Gemini 2.5 Flash API Cost</a>
+<a class="link-card" href="./gpt-4-1-mini-vs-deepseek-v3-api-cost-calculator.html">GPT-4.1 mini vs DeepSeek V3 API Cost</a>
+<a class="link-card" href="./openai-o3-vs-gemini-2-5-pro-api-cost-calculator.html">OpenAI o3 vs Gemini 2.5 Pro API Cost</a>
+<a class="link-card" href="./openai-o3-vs-gemini-2-5-flash-api-cost-calculator.html">OpenAI o3 vs Gemini 2.5 Flash API Cost</a>
+<a class="link-card" href="./openai-o3-vs-deepseek-v3-api-cost-calculator.html">OpenAI o3 vs DeepSeek V3 API Cost</a>
+<a class="link-card" href="./gemini-2-5-pro-vs-gemini-2-5-flash-api-cost-calculator.html">Gemini 2.5 Pro vs Gemini 2.5 Flash API Cost</a>
+<a class="link-card" href="./gemini-2-5-pro-vs-deepseek-v3-api-cost-calculator.html">Gemini 2.5 Pro vs DeepSeek V3 API Cost</a>
+<a class="link-card" href="./gemini-2-5-flash-vs-deepseek-v3-api-cost-calculator.html">Gemini 2.5 Flash vs DeepSeek V3 API Cost</a>
+      </div>
+    </section>
+
+    
+    <footer>
+      <div>© 2026 MarginKit. Independent SaaS & AI Unit Economics Suite.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="./pricing.html">Pricing</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund.html">Refund Policy</a>
+      </div>
+    </footer>
+    
+  </div>
+
+  <script>
+    const MODELS = {"claude-sonnet-4": {"name": "Claude Sonnet 4", "vendor": "Anthropic", "in_1m": 3.0, "cached_1m": 0.3, "out_1m": 15.0, "ctx": "200K", "strength": "Top-tier coding, agentic tool use & nuanced writing"}, "claude-opus-4": {"name": "Claude Opus 4", "vendor": "Anthropic", "in_1m": 15.0, "cached_1m": 1.5, "out_1m": 75.0, "ctx": "200K", "strength": "Deepest complex architecture & autonomous research"}, "gpt-4-1": {"name": "GPT-4.1", "vendor": "OpenAI", "in_1m": 2.0, "cached_1m": 0.5, "out_1m": 8.0, "ctx": "1M", "strength": "1M context window, reliable structured JSON & instruction following"}, "gpt-4-1-mini": {"name": "GPT-4.1 mini", "vendor": "OpenAI", "in_1m": 0.4, "cached_1m": 0.1, "out_1m": 1.6, "ctx": "1M", "strength": "High-throughput UI copilot & fast RAG synthesis"}, "openai-o3": {"name": "OpenAI o3", "vendor": "OpenAI", "in_1m": 2.0, "cached_1m": 0.5, "out_1m": 8.0, "ctx": "200K", "strength": "Chain-of-thought math, science, and algorithmic debugging"}, "gemini-2-5-pro": {"name": "Gemini 2.5 Pro", "vendor": "Google", "in_1m": 1.25, "cached_1m": 0.31, "out_1m": 10.0, "ctx": "1M+", "strength": "Massive multimodal repo/video context at aggressive input pricing"}, "gemini-2-5-flash": {"name": "Gemini 2.5 Flash", "vendor": "Google", "in_1m": 0.15, "cached_1m": 0.04, "out_1m": 0.6, "ctx": "1M", "strength": "Ultra-low latency classification, extraction & high-volume agents"}, "deepseek-v3": {"name": "DeepSeek V3", "vendor": "DeepSeek", "in_1m": 0.27, "cached_1m": 0.07, "out_1m": 1.1, "ctx": "128K", "strength": "Near-frontier coding & reasoning at ~1/10th legacy frontier cost"}};
+    const HL = new Set(["claude-opus-4", "gemini-2-5-pro"]);
+    const elReqs = document.getElementById('inp-reqs');
+    const elIn = document.getElementById('inp-in');
+    const elOut = document.getElementById('inp-out');
+    const elCache = document.getElementById('inp-cache');
+    const elRouter = document.getElementById('inp-router');
+
+    function money(v) {
+      return v < 10 ? '$' + v.toFixed(2) : '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function calcModel(m, totalInM, totalOutM, cacheRatio) {
+      const raw = totalInM * m.in_1m + totalOutM * m.out_1m;
+      const cached = totalInM * (1 - cacheRatio) * m.in_1m + totalInM * cacheRatio * m.cached_1m + totalOutM * m.out_1m;
+      return { raw, cached };
+    }
+
+    function render() {
+      const reqs = parseInt(elReqs.value, 10);
+      const inTok = parseInt(elIn.value, 10);
+      const outTok = parseInt(elOut.value, 10);
+      const cacheRatio = parseInt(elCache.value, 10) / 100;
+      const routerRatio = parseInt(elRouter.value, 10) / 100;
+
+      document.getElementById('lbl-reqs').textContent = reqs.toLocaleString('en-US');
+      document.getElementById('lbl-in').textContent = inTok.toLocaleString('en-US');
+      document.getElementById('lbl-out').textContent = outTok.toLocaleString('en-US');
+      document.getElementById('lbl-cache').textContent = Math.round(cacheRatio * 100) + '%';
+      document.getElementById('lbl-router').textContent = Math.round(routerRatio * 100) + '%';
+
+      const totalInM = (reqs * inTok) / 1_000_000;
+      const totalOutM = (reqs * outTok) / 1_000_000;
+      const totalM = totalInM + totalOutM;
+
+      document.getElementById('kpi-tok').textContent = totalM >= 1000 ? (totalM / 1000).toFixed(2) + 'B' : Math.round(totalM).toLocaleString('en-US') + 'M';
+      document.getElementById('kpi-tok-sub').textContent = Math.round(totalInM) + 'M in / ' + Math.round(totalOutM) + 'M out';
+
+      const sonnet = calcModel(MODELS['claude-sonnet-4'], totalInM, totalOutM, cacheRatio);
+      const flash = calcModel(MODELS['gemini-2-5-flash'], totalInM, totalOutM, cacheRatio);
+      const hybrid = sonnet.cached * (1 - routerRatio) + flash.cached * routerRatio;
+      const savedPct = sonnet.raw > 0 ? Math.round(((sonnet.raw - hybrid) / sonnet.raw) * 100) : 0;
+
+      document.getElementById('kpi-hybrid').textContent = money(hybrid);
+      document.getElementById('kpi-saved-router').textContent = 'Saves ' + savedPct + '% vs uncached Sonnet 4';
+
+      const h100Monthly = 1450;
+      const gpuEl = document.getElementById('kpi-gpu');
+      if (hybrid > h100Monthly) {
+        gpuEl.textContent = 'Rent GPU (-' + money(hybrid - h100Monthly) + ')';
+        gpuEl.style.color = 'var(--warn)';
+      } else {
+        gpuEl.textContent = 'Stay on API';
+        gpuEl.style.color = 'var(--brand)';
+      }
+
+      const rows = Object.entries(MODELS).map(([k, m]) => {
+        const c = calcModel(m, totalInM, totalOutM, cacheRatio);
+        return { key: k, ...m, ...c, per1k: (c.cached / reqs) * 1000 };
+      }).sort((a, b) => a.cached - b.cached);
+
+      document.getElementById('llm-tbody').innerHTML = rows.map((r, i) => {
+        const isHl = HL.has(r.key);
+        return `<tr class="${isHl ? 'best-row' : ''}">
+          <td style="${isHl ? 'font-weight:700;' : ''}">${r.name} <span style="color:var(--muted);font-size:0.78rem;">(${r.vendor})</span>${i === 0 ? '<span class="pill-best">LOWEST</span>' : ''}</td>
+          <td>${r.ctx}</td>
+          <td class="num" style="color:var(--muted);">${money(r.raw)}</td>
+          <td class="num" style="font-weight:700;">${money(r.cached)}</td>
+          <td class="num">$${r.per1k.toFixed(2)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    [elReqs, elIn, elOut, elCache, elRouter].forEach(el => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
