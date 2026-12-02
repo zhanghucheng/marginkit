@@ -7,6 +7,7 @@ sitemap.xml, and robots.txt.
 """
 
 import json
+import shutil
 import itertools
 from pathlib import Path
 from datetime import date
@@ -294,7 +295,10 @@ def cta_html() -> str:
           <s style="margin-right:6px;">${p['original_price_usd']}</s>
           <strong style="color:var(--text);font-size:1.25rem;">${p['price_usd']}</strong> one-time
         </div>
-        <a class="btn-primary" href="./pricing.html">Get the Code Kit →</a>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;">
+          <a href="./pricing.html" style="font-size:0.88rem;color:var(--muted);">What's inside</a>
+          <a class="btn-primary" href="{p['checkout_url_usd']}" rel="noopener">Get Instant Access — ${p['price_usd']} →</a>
+        </div>
       </div>
     </div>
     """
@@ -715,7 +719,83 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # 5. Sitemap & Robots.txt
+    # 5. Encrypted Instant Delivery Claim Page (noindex, excluded from sitemap)
+    dl_src = ROOT / "static_downloads"
+    dl_dst = DIST / "downloads"
+    if dl_src.exists():
+        dl_dst.mkdir(parents=True, exist_ok=True)
+        for enc_file in dl_src.glob("*.enc"):
+            shutil.copy2(enc_file, dl_dst / enc_file.name)
+
+    claim_body = f"""
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="referrer" content="no-referrer" />
+      <p style="margin-top:8px;">Thank you for your purchase! Your commercial license & source code package is being decrypted locally in your browser.</p>
+      <div id="claim-status" style="margin:20px 0;padding:16px;border-radius:10px;background:var(--card-alt);border:1px solid var(--border);color:var(--accent);font-weight:600;">
+        Preparing your secure download...
+      </div>
+      <div id="claim-actions" style="display:none;margin-top:16px;">
+        <button id="btn-redownload" class="btn-primary" style="border:none;cursor:pointer;">Download ZIP Again</button>
+      </div>
+      <p style="margin-top:18px;font-size:0.86rem;">Need help or lost your link? Forward your Creem order receipt to <a href="mailto:{CONFIG['support_email']}">{CONFIG['support_email']}</a>.</p>
+      <script>
+      (async () => {{
+        const statusEl = document.getElementById('claim-status');
+        const actionsEl = document.getElementById('claim-actions');
+        const btnEl = document.getElementById('btn-redownload');
+        try {{
+          const params = new URLSearchParams(window.location.search);
+          const f = params.get('f');
+          const k = params.get('k');
+          const outName = params.get('n') || 'MarginKit-Starter-Kit.zip';
+          if (!f || !k) {{
+            statusEl.style.color = 'var(--warn)';
+            statusEl.textContent = 'Missing download token. Please open the exact redirect link from your completed checkout.';
+            return;
+          }}
+          // Scrub key from address bar after reading while keeping page usable
+          window.history.replaceState(null, '', window.location.pathname);
+
+          const pad = '='.repeat((4 - (k.length % 4)) % 4);
+          const b64 = (k + pad).replace(/-/g, '+').replace(/_/g, '/');
+          const rawKey = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+          const resp = await fetch('./downloads/' + encodeURIComponent(f));
+          if (!resp.ok) throw new Error('Encrypted package fetch failed (' + resp.status + ')');
+          const buf = new Uint8Array(await resp.arrayBuffer());
+          const iv = buf.slice(0, 12);
+          const data = buf.slice(12);
+
+          const cryptoKey = await crypto.subtle.importKey('raw', rawKey, {{ name: 'AES-GCM' }}, false, ['decrypt']);
+          const decrypted = await crypto.subtle.decrypt({{ name: 'AES-GCM', iv }}, cryptoKey, data);
+          const blobUrl = URL.createObjectURL(new Blob([decrypted], {{ type: 'application/zip' }}));
+
+          const trigger = () => {{
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = outName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }};
+          trigger();
+          statusEl.textContent = '✓ Decrypted & download started: ' + outName;
+          actionsEl.style.display = 'block';
+          btnEl.onclick = trigger;
+        }} catch (err) {{
+          statusEl.style.color = 'var(--danger)';
+          statusEl.textContent = 'Automatic decryption error: ' + (err && err.message ? err.message : String(err));
+        }}
+      }})();
+      </script>
+    """
+    (DIST / "claim.html").write_text(
+        static_doc_page("claim", "Your Instant Download", claim_body),
+        encoding="utf-8",
+    )
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
+
+    # 6. Sitemap & Robots.txt
     all_files = ["index.html", "pricing.html", "terms.html", "privacy.html", "refund.html"] + [
         f"{s}.html" for s, _ in generated_slugs
     ]
@@ -730,10 +810,10 @@ def main() -> None:
 """
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {CONFIG['site_url']}/sitemap.xml\n",
+        f"User-agent: *\nDisallow: /claim.html\nAllow: /\nSitemap: {CONFIG['site_url']}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"Built {len(all_files)} HTML pages + sitemap.xml + robots.txt into {DIST}")
+    print(f"Built {len(all_files)} HTML pages + claim.html + sitemap.xml + robots.txt into {DIST}")
 
 
 if __name__ == "__main__":

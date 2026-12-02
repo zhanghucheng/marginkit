@@ -6,8 +6,8 @@
     "name": "SaaS Billing & AI Token Quota Guard Kit (TypeScript / Next.js)",
     "price_usd": 29,
     "original_price_usd": 79,
-    "checkout_url_usd": "#setup-creem-checkout-url-in-config-json",
-    "checkout_url_cny": "#setup-mianbaoduo-url-in-config-json",
+    "checkout_url_usd": "https://www.creem.io/product/prod_rZcloUeJyNheB0H4rsiUl",
+    "checkout_url_cny": "https://www.creem.io/product/prod_rZcloUeJyNheB0H4rsiUl",
     "tagline": "Stop losing margin to payment fees & runaway LLM API bills. Drop-in Stripe + Creem webhook adapter & per-user USD token circuit breaker."
   },
   "affiliates": {
