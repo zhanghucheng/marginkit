@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /claim.html
 Allow: /
-Sitemap: https://zhanghucheng.github.io/marginkit/sitemap.xml
+Sitemap: https://marginkit.meloza.app/sitemap.xml

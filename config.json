@@ -1,7 +1,9 @@
 {
   "brand_name": "MarginKit",
-  "site_url": "https://zhanghucheng.github.io/marginkit",
-  "support_email": "support@marginkit.dev",
+  "site_url": "https://marginkit.meloza.app",
+  "cname": "marginkit.meloza.app",
+  "indexnow_key": "8f4a2d9c6b1e3f7a5d0c9e2b4a8f1d6c",
+  "support_email": "support@meloza.app",
   "product": {
     "name": "SaaS Billing & AI Token Quota Guard Kit (TypeScript / Next.js)",
     "price_usd": 29,

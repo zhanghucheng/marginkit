@@ -794,6 +794,11 @@ def main() -> None:
         encoding="utf-8",
     )
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    if CONFIG.get("cname"):
+        (DIST / "CNAME").write_text(CONFIG["cname"].strip() + "\n", encoding="utf-8")
+    if CONFIG.get("indexnow_key"):
+        ik = CONFIG["indexnow_key"].strip()
+        (DIST / f"{ik}.txt").write_text(ik, encoding="utf-8")
 
     # 6. Sitemap & Robots.txt
     all_files = ["index.html", "pricing.html", "terms.html", "privacy.html", "refund.html"] + [
