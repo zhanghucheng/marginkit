@@ -1,0 +1,72 @@
+# MarginKit (https://marginkit.meloza.app)
+
+> Interactive SaaS payment processor fee comparisons (Creem vs Stripe vs Lemon Squeezy vs Paddle vs Gumroad) and LLM API / GPU break-even margin calculators for indie founders and AI engineers.
+
+## Developer Starter Kits (One-Time Purchase via Creem)
+- **SaaS Billing & AI Token Quota Guard Kit ($29)**: https://www.creem.io/product/prod_rZcloUeJyNheB0H4rsiUl
+- **Multi-LLM Smart Router & Prompt-Cache Cost Cutter Kit ($39)**: https://www.creem.io/product/prod_Qta6F1F7QT11BHPllim1N
+- **Complete AI SaaS Billing & Multi-LLM Router 2-in-1 Suite ($49)**: https://www.creem.io/product/prod_3Xhv5uTJhAY8aUVfKON3XZ
+- **Indie AI SaaS, Multi-LLM Router & MCP Complete 3-in-1 Vault ($69)**: https://www.creem.io/product/prod_7QxfJUtBBcRjV4TlztYE9t
+
+## Calculator Index
+- [Creem vs Stripe Fee Calculator](https://marginkit.meloza.app/creem-vs-stripe-fee-calculator.html)
+- [Creem vs Lemon Squeezy Fee Calculator](https://marginkit.meloza.app/creem-vs-lemonsqueezy-fee-calculator.html)
+- [Creem vs Paddle Fee Calculator](https://marginkit.meloza.app/creem-vs-paddle-fee-calculator.html)
+- [Creem vs Gumroad Fee Calculator](https://marginkit.meloza.app/creem-vs-gumroad-fee-calculator.html)
+- [Creem vs Apple App Store (15% SBP) Fee Calculator](https://marginkit.meloza.app/creem-vs-appstore_sbp-fee-calculator.html)
+- [Stripe vs Lemon Squeezy Fee Calculator](https://marginkit.meloza.app/stripe-vs-lemonsqueezy-fee-calculator.html)
+- [Stripe vs Paddle Fee Calculator](https://marginkit.meloza.app/stripe-vs-paddle-fee-calculator.html)
+- [Stripe vs Gumroad Fee Calculator](https://marginkit.meloza.app/stripe-vs-gumroad-fee-calculator.html)
+- [Stripe vs Apple App Store (15% SBP) Fee Calculator](https://marginkit.meloza.app/stripe-vs-appstore_sbp-fee-calculator.html)
+- [Lemon Squeezy vs Paddle Fee Calculator](https://marginkit.meloza.app/lemonsqueezy-vs-paddle-fee-calculator.html)
+- [Lemon Squeezy vs Gumroad Fee Calculator](https://marginkit.meloza.app/lemonsqueezy-vs-gumroad-fee-calculator.html)
+- [Lemon Squeezy vs Apple App Store (15% SBP) Fee Calculator](https://marginkit.meloza.app/lemonsqueezy-vs-appstore_sbp-fee-calculator.html)
+- [Paddle vs Gumroad Fee Calculator](https://marginkit.meloza.app/paddle-vs-gumroad-fee-calculator.html)
+- [Paddle vs Apple App Store (15% SBP) Fee Calculator](https://marginkit.meloza.app/paddle-vs-appstore_sbp-fee-calculator.html)
+- [Gumroad vs Apple App Store (15% SBP) Fee Calculator](https://marginkit.meloza.app/gumroad-vs-appstore_sbp-fee-calculator.html)
+- [AI SaaS & LLM Wrapper Net Margin Calculator](https://marginkit.meloza.app/ai-wrapper-profit-margin-calculator.html)
+- [Micro-SaaS Subscription Fee & Net Revenue Calculator](https://marginkit.meloza.app/micro-saas-pricing-fee-calculator.html)
+- [Indie Boilerplate & Template Checkout Fee Calculator](https://marginkit.meloza.app/digital-product-boilerplate-fee-calculator.html)
+- [$5–$9 Low-Ticket Subscription Fee Erosion Calculator](https://marginkit.meloza.app/low-ticket-9-dollar-saas-fee-trap-calculator.html)
+- [LLM API Token Cost & Multi-Model Router Calculator](https://marginkit.meloza.app/llm-api-token-cost-calculator.html)
+- [Dedicated Cloud GPU (H100 / L40S) vs Serverless LLM API Break-Even Calculator](https://marginkit.meloza.app/self-hosted-h100-vs-llm-api-breakeven-calculator.html)
+- [RAG & Long-Context Prompt Caching ROI Calculator](https://marginkit.meloza.app/rag-prompt-caching-savings-calculator.html)
+- [Autonomous Coding Agent Monthly Token Spend Calculator](https://marginkit.meloza.app/ai-coding-agent-token-cost-calculator.html)
+- [AI Support Agent Cost per Resolved Ticket Calculator](https://marginkit.meloza.app/customer-support-ai-bot-cost-calculator.html)
+- [Hybrid Fast + Frontier LLM Routing Savings Simulator](https://marginkit.meloza.app/multi-llm-router-cost-savings-calculator.html)
+- [Async Batch Processing LLM Cost & Throughput Calculator](https://marginkit.meloza.app/batch-api-50-percent-discount-calculator.html)
+- [Open-Weight LLM GPU Hosting vs Managed API Cost Calculator](https://marginkit.meloza.app/vram-gpu-sizing-7b-70b-405b-calculator.html)
+- [Claude Sonnet 4 vs Claude Opus 4 API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-claude-opus-4-api-cost-calculator.html)
+- [Claude Sonnet 4 vs GPT-4.1 API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-gpt-4-1-api-cost-calculator.html)
+- [Claude Sonnet 4 vs GPT-4.1 mini API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-gpt-4-1-mini-api-cost-calculator.html)
+- [Claude Sonnet 4 vs OpenAI o3 API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-openai-o3-api-cost-calculator.html)
+- [Claude Sonnet 4 vs Gemini 2.5 Pro API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-gemini-2-5-pro-api-cost-calculator.html)
+- [Claude Sonnet 4 vs Gemini 2.5 Flash API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-gemini-2-5-flash-api-cost-calculator.html)
+- [Claude Sonnet 4 vs DeepSeek V3 API Cost](https://marginkit.meloza.app/claude-sonnet-4-vs-deepseek-v3-api-cost-calculator.html)
+- [Claude Opus 4 vs GPT-4.1 API Cost](https://marginkit.meloza.app/claude-opus-4-vs-gpt-4-1-api-cost-calculator.html)
+- [Claude Opus 4 vs GPT-4.1 mini API Cost](https://marginkit.meloza.app/claude-opus-4-vs-gpt-4-1-mini-api-cost-calculator.html)
+- [Claude Opus 4 vs OpenAI o3 API Cost](https://marginkit.meloza.app/claude-opus-4-vs-openai-o3-api-cost-calculator.html)
+- [Claude Opus 4 vs Gemini 2.5 Pro API Cost](https://marginkit.meloza.app/claude-opus-4-vs-gemini-2-5-pro-api-cost-calculator.html)
+- [Claude Opus 4 vs Gemini 2.5 Flash API Cost](https://marginkit.meloza.app/claude-opus-4-vs-gemini-2-5-flash-api-cost-calculator.html)
+- [Claude Opus 4 vs DeepSeek V3 API Cost](https://marginkit.meloza.app/claude-opus-4-vs-deepseek-v3-api-cost-calculator.html)
+- [GPT-4.1 vs GPT-4.1 mini API Cost](https://marginkit.meloza.app/gpt-4-1-vs-gpt-4-1-mini-api-cost-calculator.html)
+- [GPT-4.1 vs OpenAI o3 API Cost](https://marginkit.meloza.app/gpt-4-1-vs-openai-o3-api-cost-calculator.html)
+- [GPT-4.1 vs Gemini 2.5 Pro API Cost](https://marginkit.meloza.app/gpt-4-1-vs-gemini-2-5-pro-api-cost-calculator.html)
+- [GPT-4.1 vs Gemini 2.5 Flash API Cost](https://marginkit.meloza.app/gpt-4-1-vs-gemini-2-5-flash-api-cost-calculator.html)
+- [GPT-4.1 vs DeepSeek V3 API Cost](https://marginkit.meloza.app/gpt-4-1-vs-deepseek-v3-api-cost-calculator.html)
+- [GPT-4.1 mini vs OpenAI o3 API Cost](https://marginkit.meloza.app/gpt-4-1-mini-vs-openai-o3-api-cost-calculator.html)
+- [GPT-4.1 mini vs Gemini 2.5 Pro API Cost](https://marginkit.meloza.app/gpt-4-1-mini-vs-gemini-2-5-pro-api-cost-calculator.html)
+- [GPT-4.1 mini vs Gemini 2.5 Flash API Cost](https://marginkit.meloza.app/gpt-4-1-mini-vs-gemini-2-5-flash-api-cost-calculator.html)
+- [GPT-4.1 mini vs DeepSeek V3 API Cost](https://marginkit.meloza.app/gpt-4-1-mini-vs-deepseek-v3-api-cost-calculator.html)
+- [OpenAI o3 vs Gemini 2.5 Pro API Cost](https://marginkit.meloza.app/openai-o3-vs-gemini-2-5-pro-api-cost-calculator.html)
+- [OpenAI o3 vs Gemini 2.5 Flash API Cost](https://marginkit.meloza.app/openai-o3-vs-gemini-2-5-flash-api-cost-calculator.html)
+- [OpenAI o3 vs DeepSeek V3 API Cost](https://marginkit.meloza.app/openai-o3-vs-deepseek-v3-api-cost-calculator.html)
+- [Gemini 2.5 Pro vs Gemini 2.5 Flash API Cost](https://marginkit.meloza.app/gemini-2-5-pro-vs-gemini-2-5-flash-api-cost-calculator.html)
+- [Gemini 2.5 Pro vs DeepSeek V3 API Cost](https://marginkit.meloza.app/gemini-2-5-pro-vs-deepseek-v3-api-cost-calculator.html)
+- [Gemini 2.5 Flash vs DeepSeek V3 API Cost](https://marginkit.meloza.app/gemini-2-5-flash-vs-deepseek-v3-api-cost-calculator.html)
+
+## Sister Meloza Tools
+- [MCPKit](https://mcpkit.meloza.app): Visual MCP Server & AI Coding Rules (`CLAUDE.md`, `.cursor/rules`) Generators.
+- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter ($24 once).
+- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer ($19 once).
+- [Meloza Play](https://play.meloza.app): Daily Logic Puzzle Arcade & Printable PDF Puzzle Books.

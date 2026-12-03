@@ -865,10 +865,31 @@ def main() -> None:
 """
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        f"User-agent: *\nDisallow: /claim.html\nAllow: /\nSitemap: {CONFIG['site_url']}/sitemap.xml\n",
+        f"User-agent: *\nDisallow: /claim.html\nAllow: /\n\n"
+        f"User-agent: OAI-SearchBot\nAllow: /\n\n"
+        f"User-agent: PerplexityBot\nAllow: /\n\n"
+        f"User-agent: ClaudeBot\nAllow: /\n\n"
+        f"Sitemap: {CONFIG['site_url']}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"Built {len(all_files)} HTML pages + claim.html + sitemap.xml + robots.txt into {DIST}")
+    llms_txt = (
+        f"# MarginKit ({CONFIG['site_url']})\n\n"
+        "> Interactive SaaS payment processor fee comparisons (Creem vs Stripe vs Lemon Squeezy vs Paddle vs Gumroad) and LLM API / GPU break-even margin calculators for indie founders and AI engineers.\n\n"
+        "## Developer Starter Kits (One-Time Purchase via Creem)\n"
+        f"- **SaaS Billing & AI Token Quota Guard Kit ($29)**: {CONFIG['product']['checkout_url_usd']}\n"
+        f"- **Multi-LLM Smart Router & Prompt-Cache Cost Cutter Kit ($39)**: {CONFIG['router_product']['checkout_url_usd']}\n"
+        f"- **Complete AI SaaS Billing & Multi-LLM Router 2-in-1 Suite ($49)**: {CONFIG['bundle_product']['checkout_url_usd']}\n"
+        "- **Indie AI SaaS, Multi-LLM Router & MCP Complete 3-in-1 Vault ($69)**: https://www.creem.io/product/prod_7QxfJUtBBcRjV4TlztYE9t\n\n"
+        "## Calculator Index\n"
+        + "\n".join(f"- [{lbl}]({CONFIG['site_url']}/{s}.html)" for s, lbl in (generated_slugs + llm_slugs))
+        + "\n\n## Sister Meloza Tools\n"
+        "- [MCPKit](https://mcpkit.meloza.app): Visual MCP Server & AI Coding Rules (`CLAUDE.md`, `.cursor/rules`) Generators.\n"
+        "- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter ($24 once).\n"
+        "- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer ($19 once).\n"
+        "- [Meloza Play](https://play.meloza.app): Daily Logic Puzzle Arcade & Printable PDF Puzzle Books.\n"
+    )
+    (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
+    print(f"Built {len(all_files)} HTML pages + claim.html + llms.txt + sitemap.xml + robots.txt into {DIST}")
 
 
 if __name__ == "__main__":

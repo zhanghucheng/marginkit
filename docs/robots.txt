@@ -1,4 +1,14 @@
 User-agent: *
 Disallow: /claim.html
 Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://marginkit.meloza.app/sitemap.xml
