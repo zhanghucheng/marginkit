@@ -272,7 +272,7 @@ def nav_html() -> str:
 def footer_html() -> str:
     return f"""
     <footer>
-      <div>© {date.today().year} {CONFIG['brand_name']}. Independent SaaS & AI Unit Economics Suite.</div>
+      <div>© {date.today().year} {CONFIG['brand_name']} · Sister Suite: <a href="https://mcpkit.meloza.app">MCPKit — MCP Config & AI Rules Builder</a></div>
       <div style="display:flex;gap:16px;">
         <a href="./pricing.html">Pricing</a>
         <a href="./terms.html">Terms of Service</a>
