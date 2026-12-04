@@ -129,6 +129,42 @@ NICHE_SCENARIOS = [
         "focus_a": "creem",
         "focus_b": "lemonsqueezy",
     },
+    {
+        "slug": "stripe-billing-alternative-for-ai-saas",
+        "title": "Stripe Billing Alternative for AI SaaS: MoR Tax & Token Margin Calculator (2026)",
+        "h1": "Best Stripe Billing Alternative for AI SaaS: Fee & Tax Margin Calculator",
+        "desc": "Compare Stripe (+0.7% Billing, +0.5% Tax, +1.5% international cards) vs Merchant of Record alternatives like Creem, Paddle, and Lemon Squeezy.",
+        "price": 29,
+        "users": 350,
+        "ai_cost": 3.50,
+        "intl_share": 65,
+        "focus_a": "creem",
+        "focus_b": "stripe",
+    },
+    {
+        "slug": "lemonsqueezy-alternative-calculator",
+        "title": "Lemon Squeezy Alternative Fee Calculator (2026): Save on Global Checkout",
+        "h1": "Lemon Squeezy Alternative Net Take-Home & MoR Fee Calculator",
+        "desc": "Looking for a lower-fee Lemon Squeezy alternative after the Stripe acquisition? Calculate exact net payouts across Creem (3.9%+$0.40), Paddle, and Stripe.",
+        "price": 39,
+        "users": 300,
+        "ai_cost": 1.20,
+        "intl_share": 70,
+        "focus_a": "creem",
+        "focus_b": "lemonsqueezy",
+    },
+    {
+        "slug": "prevent-runaway-openai-anthropic-api-bills-calculator",
+        "title": "Prevent Runaway OpenAI & Anthropic API Bills: Per-User Token Cap Calculator",
+        "h1": "AI SaaS Runaway Token Bill & Per-User USD Circuit-Breaker Calculator",
+        "desc": "Model how heavy power users wipe out subscription profit margins—and calculate your guaranteed net margin with a per-user USD token quota guard.",
+        "price": 29,
+        "users": 200,
+        "ai_cost": 6.50,
+        "intl_share": 55,
+        "focus_a": "creem",
+        "focus_b": "paddle",
+    },
 ]
 
 SHARED_CSS = """
@@ -301,21 +337,23 @@ def footer_html() -> str:
 
 def cta_html() -> str:
     p = CONFIG["product"]
+    bp = CONFIG["bundle_product"]
     return f"""
     <div class="cta-box" id="kit">
       <div>
         <span class="badge">Production TypeScript / Next.js Drop-In Kit</span>
         <h2>{p['name']}</h2>
         <p>{p['tagline']} Includes unified HMAC webhooks (Creem + Stripe), idempotent license/plan sync, and per-user daily LLM USD budget middleware.</p>
+        <p style="margin-top:7px;font-size:0.86rem;color:var(--accent);">★ Or grab the <strong>2-in-1 Billing + Multi-LLM Failover Router Bundle</strong> for <strong>${bp['price_usd']}</strong> (save $99).</p>
       </div>
       <div style="text-align:right;">
         <div style="margin-bottom:6px;font-size:0.85rem;color:var(--muted);">
           <s style="margin-right:6px;">${p['original_price_usd']}</s>
-          <strong style="color:var(--text);font-size:1.25rem;">${p['price_usd']}</strong> one-time
+          <strong style="color:var(--text);font-size:1.25rem;">${p['price_usd']}</strong> one-time · 0 subscriptions
         </div>
         <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;">
-          <a href="./pricing.html" style="font-size:0.88rem;color:var(--muted);">What's inside</a>
-          <a class="btn-primary" href="{p['checkout_url_usd']}" rel="noopener">Get Instant Access — ${p['price_usd']} →</a>
+          <a class="btn-primary" href="{p['checkout_url_usd']}" rel="noopener">Get Billing Guard Kit — ${p['price_usd']} →</a>
+          <a href="{bp['checkout_url_usd']}" rel="noopener" style="font-size:0.86rem;color:var(--brand);font-weight:600;">Or 2-in-1 Bundle — ${bp['price_usd']} →</a>
         </div>
       </div>
     </div>
@@ -899,6 +937,7 @@ def main() -> None:
         "## Calculator Index\n"
         + "\n".join(f"- [{lbl}]({CONFIG['site_url']}/{s}.html)" for s, lbl in (generated_slugs + llm_slugs))
         + "\n\n## Sister Meloza Tools\n"
+        "- [StepCast](https://stepcast.meloza.app): 15-Second Auto-Zoom Interactive SOP & Bug-Repro Client for Mac, Windows, Chrome & Firefox.\n"
         "- [MCPKit](https://mcpkit.meloza.app): Visual MCP Server & AI Coding Rules (`CLAUDE.md`, `.cursor/rules`) Generators.\n"
         "- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter ($24 once).\n"
         "- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer ($19 once).\n"

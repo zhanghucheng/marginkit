@@ -28,6 +28,9 @@
 - [Micro-SaaS Subscription Fee & Net Revenue Calculator](https://marginkit.meloza.app/micro-saas-pricing-fee-calculator.html)
 - [Indie Boilerplate & Template Checkout Fee Calculator](https://marginkit.meloza.app/digital-product-boilerplate-fee-calculator.html)
 - [$5–$9 Low-Ticket Subscription Fee Erosion Calculator](https://marginkit.meloza.app/low-ticket-9-dollar-saas-fee-trap-calculator.html)
+- [Best Stripe Billing Alternative for AI SaaS: Fee & Tax Margin Calculator](https://marginkit.meloza.app/stripe-billing-alternative-for-ai-saas.html)
+- [Lemon Squeezy Alternative Net Take-Home & MoR Fee Calculator](https://marginkit.meloza.app/lemonsqueezy-alternative-calculator.html)
+- [AI SaaS Runaway Token Bill & Per-User USD Circuit-Breaker Calculator](https://marginkit.meloza.app/prevent-runaway-openai-anthropic-api-bills-calculator.html)
 - [LLM API Token Cost & Multi-Model Router Calculator](https://marginkit.meloza.app/llm-api-token-cost-calculator.html)
 - [Dedicated Cloud GPU (H100 / L40S) vs Serverless LLM API Break-Even Calculator](https://marginkit.meloza.app/self-hosted-h100-vs-llm-api-breakeven-calculator.html)
 - [RAG & Long-Context Prompt Caching ROI Calculator](https://marginkit.meloza.app/rag-prompt-caching-savings-calculator.html)
@@ -66,6 +69,7 @@
 - [Gemini 2.5 Flash vs DeepSeek V3 API Cost](https://marginkit.meloza.app/gemini-2-5-flash-vs-deepseek-v3-api-cost-calculator.html)
 
 ## Sister Meloza Tools
+- [StepCast](https://stepcast.meloza.app): 15-Second Auto-Zoom Interactive SOP & Bug-Repro Client for Mac, Windows, Chrome & Firefox.
 - [MCPKit](https://mcpkit.meloza.app): Visual MCP Server & AI Coding Rules (`CLAUDE.md`, `.cursor/rules`) Generators.
 - [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter ($24 once).
 - [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer ($19 once).

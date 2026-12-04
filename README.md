@@ -10,8 +10,8 @@
 ---
 
 ## Popular Interactive Calculators
-- **Payment Fee Comparisons:** [Creem vs Stripe](https://marginkit.meloza.app/creem-vs-stripe-fee-calculator.html) · [Creem vs Lemon Squeezy](https://marginkit.meloza.app/creem-vs-lemonsqueezy-fee-calculator.html) · [Creem vs Paddle](https://marginkit.meloza.app/creem-vs-paddle-fee-calculator.html) · [Creem vs Gumroad](https://marginkit.meloza.app/creem-vs-gumroad-fee-calculator.html)
-- **AI SaaS Unit Economics:** [AI Wrapper Profit Margin Calculator](https://marginkit.meloza.app/ai-wrapper-profit-margin-calculator.html) · [AI Coding Agent Token Cost Calculator](https://marginkit.meloza.app/ai-coding-agent-token-cost-calculator.html) · [Prompt Caching Savings Calculator](https://marginkit.meloza.app/prompt-caching-savings-calculator.html)
+- **Payment Fee Comparisons:** [Creem vs Stripe](https://marginkit.meloza.app/creem-vs-stripe-fee-calculator.html) · [Creem vs Lemon Squeezy](https://marginkit.meloza.app/creem-vs-lemonsqueezy-fee-calculator.html) · [Stripe Billing Alternative](https://marginkit.meloza.app/stripe-billing-alternative-for-ai-saas.html) · [Lemon Squeezy Alternative](https://marginkit.meloza.app/lemonsqueezy-alternative-calculator.html)
+- **AI SaaS Unit Economics:** [AI Wrapper Profit Margin Calculator](https://marginkit.meloza.app/ai-wrapper-profit-margin-calculator.html) · [Prevent Runaway OpenAI/Anthropic Bills](https://marginkit.meloza.app/prevent-runaway-openai-anthropic-api-bills-calculator.html) · [RAG Prompt Caching Savings Calculator](https://marginkit.meloza.app/rag-prompt-caching-savings-calculator.html)
 - **LLM Head-to-Head Cost Matrix:** [Claude Sonnet 4 vs Gemini 2.5 Pro](https://marginkit.meloza.app/claude-sonnet-4-vs-gemini-2-5-pro-api-cost-calculator.html) · [Claude Sonnet 4 vs DeepSeek V3](https://marginkit.meloza.app/claude-sonnet-4-vs-deepseek-v3-api-cost-calculator.html)
 
 ---
